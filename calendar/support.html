@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riccardo Calendar - Support</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; background: #FFFFFF; color: #1B1D22; font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 24px 80px; }
+  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
+  .mark { width: 44px; height: 44px; display: block; }
+  .lang { font-size: 15px; }
+  h1 { font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif; font-weight: 400; font-size: 44px; line-height: 1.08; letter-spacing: -0.01em; margin: 0 0 8px; }
+  h2 { font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; margin: 36px 0 6px; }
+  p { color: #3A3C43; margin: 0 0 12px; overflow-wrap: break-word; }
+  b { font-weight: 600; color: #1B1D22; }
+  .lead { font-size: 21px; line-height: 1.45; color: #1B1D22; margin: 16px 0 8px; }
+  a { color: #2C4ED4; text-underline-offset: 2px; }
+  #it { margin-top: 72px; padding-top: 32px; border-top: 1px solid #ECEBE6; }
+  .back { display: inline-block; font-size: 15px; margin-bottom: 24px; }
+  footer { margin-top: 64px; font-size: 14px; color: #6B6D75; }
+  footer a { display: inline-block; margin: 0 18px 8px 0; white-space: nowrap; }
+  footer a[aria-current] { color: #1B1D22; text-decoration: none; }
+  ::selection { background: #E9EDFC; }
+  @media (max-width: 480px) {
+    main { padding: 24px 20px 64px; }
+    h1 { font-size: 38px; }
+    .lead { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="rc-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A5CE6"/><stop offset="1" stop-color="#1E31A6"/></linearGradient></defs>
+      <rect width="1024" height="1024" rx="230" fill="url(#rc-blue)"/>
+      <path d="M352.7 803.9V286M352.7 286C404.5 286 424.2 306 476 306C545.8 306 572.3 272 642.1 272H676.3V504H642.1C572.3 504 545.8 538 476 538C424.2 538 404.5 518 352.7 518ZM497 536.9L676.3 803.9" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M393.1 319.3C409.5 323.4 422.6 327.9 439.7 330.9C463.8 335.1 489.3 335 513.4 330.9C561.2 322.8 589.6 301.1 638.1 300A10 10 0 0 1 648.3 310V466A10 10 0 0 1 638.5 476C572.7 477 543.8 503.8 494.1 509.1C447.7 514 429.5 500.2 389 493.1A10 10 0 0 1 380.7 483.3V329A10 10 0 0 1 393.1 319.3Z" fill="#D6463C"/>
+    </svg>
+    <a class="lang" href="#it" lang="it" hreflang="it">Italiano</a>
+  </header>
+
+  <article id="en">
+    <h1>Riccardo Calendar</h1>
+    <p class="lead">A planner for iPhone, iPad and Apple Watch: tasks, main missions, events and renewals.</p>
+
+    <h2>What you need</h2>
+    <p>An iPhone with iOS 26 or later, or an iPad with iPadOS 26 or later. For the watch app, an Apple Watch with watchOS 26 or later, paired with your iPhone. The app is free: there is nothing to buy and no account to create.</p>
+
+    <h2>Adding</h2>
+    <p>Tap <b>+</b>, write, press Return. A day in the text, like "tomorrow", "Friday" or "16 March", sets the day by itself; tap the x on the day label if you meant something else. Write a time, like 15:00, and the app offers to make it an event; write an amount and how often it repeats, and it offers a renewal. Hold <b>+</b> to say it instead of typing.</p>
+
+    <h2>Main missions</h2>
+    <p>Swipe right on a task to make it a main mission: it turns red and shows in <b>Main Missions ahead</b> with a countdown. When all of today's main missions are done, a gold line under the date closes the day.</p>
+
+    <h2>Tasks you did not finish</h2>
+    <p>At midnight they move to today by themselves. "+3d" means a task has been waiting for three days. Swipe left on a task to see <b>Delete</b> and <b>Tomorrow</b>. After you move, delete or pay something, <b>Undo</b> stays at the bottom for 6 seconds.</p>
+
+    <h2>Apple Calendar</h2>
+    <p>The events, trips and renewals you create are written to Apple Calendar right away. Choose the calendar in <b>Everything else &gt; Settings</b>. Google calendars appear once your Google account is added in the iOS Settings app (Apps &gt; Calendar). If you did not allow calendar access, your events stay in the app; you can allow it later in the iOS Settings app, under Apps &gt; R Calendar.</p>
+
+    <h2>Renewals</h2>
+    <p>A renewal is money that goes out on a date and comes back on a schedule: every month, every 6 months, every year or any other. Tap the circle to mark it <b>Paid</b>. The app only reminds you: it never pays, cancels or changes anything outside the app.</p>
+
+    <h2>Apple Watch, widgets and Siri</h2>
+    <p>The watch shows what comes next and lets you mark tasks done and renewals paid, even away from your iPhone; it catches up when it can reach your iPhone again. To add a widget, touch and hold the Home Screen, tap Edit, then Add Widget, and choose R Calendar. With Siri, say "Add a task to R Calendar", then say the task.</p>
+
+    <h2>A new iPhone, or an iPad</h2>
+    <p>In this version your iPhone and your iPad each keep their own planner, and the watch follows the iPhone. To move your planner to a new iPhone, restore a backup of the old one, or use <b>Everything else &gt; Settings &gt; Export my data</b> and then <b>Import my data</b> on the new one.</p>
+
+    <!-- VERIFY before publishing: Italian interface checked on a real iPhone (as for Riccardo Record). -->
+    <h2>Language</h2>
+    <p>English or Italian, in <b>Everything else &gt; Settings &gt; Language</b>. What you write stays as you wrote it.</p>
+
+    <h2>Contact</h2>
+    <p>Questions, problems or ideas: <a href="mailto:riccardopace.media@gmail.com">riccardopace.media@gmail.com</a>. The developer usually replies within a few days.</p>
+  </article>
+
+  <article id="it" lang="it">
+    <a class="back" href="#en" lang="en" hreflang="en">English</a>
+    <h1>Riccardo Calendar</h1>
+    <p class="lead">Un'agenda per iPhone, iPad e Apple Watch: attività, missioni principali, eventi e rinnovi.</p>
+
+    <h2>Cosa serve</h2>
+    <p>Un iPhone con iOS 26 o successivo, oppure un iPad con iPadOS 26 o successivo. Per l'app del Watch, un Apple Watch con watchOS 26 o successivo, abbinato al tuo iPhone. L'app è gratis: non c'è niente da comprare e nessun account da creare.</p>
+
+    <h2>Aggiungere</h2>
+    <p>Tocca <b>+</b>, scrivi, premi Invio. Un giorno nel testo, come "domani", "venerdì" o "16 marzo", imposta il giorno da solo; tocca la x sulla targhetta del giorno se intendevi altro. Scrivi un orario, come 15:00, e l'app propone un evento; scrivi un importo e ogni quanto si ripete, e propone un rinnovo. Tieni premuto <b>+</b> per dirlo a voce invece di scriverlo.</p>
+
+    <h2>Missioni principali</h2>
+    <p>Scorri verso destra su un'attività per farla diventare una missione principale: diventa rossa e compare in <b>Missioni principali in arrivo</b> con il conto alla rovescia. Quando tutte le missioni principali di oggi sono fatte, un tratto d'oro sotto la data chiude la giornata.</p>
+
+    <h2>Attività non finite</h2>
+    <p>A mezzanotte passano da sole a oggi. "+3 gg" vuol dire che un'attività aspetta da tre giorni. Scorri verso sinistra su un'attività: compaiono <b>Elimina</b> e <b>Domani</b>. Dopo che sposti, elimini o paghi qualcosa, <b>Annulla</b> resta in basso per 6 secondi.</p>
+
+    <h2>Calendario di Apple</h2>
+    <p>Gli eventi, i viaggi e i rinnovi che crei vengono scritti subito nel Calendario di Apple. Scegli il calendario in <b>Tutto il resto &gt; Impostazioni</b>. I calendari Google compaiono dopo aver aggiunto l'account Google nelle Impostazioni di iOS (App &gt; Calendario). Se non hai dato l'accesso al calendario, gli eventi restano nell'app; puoi darlo più tardi nelle Impostazioni di iOS, in App &gt; R Calendar.</p>
+
+    <h2>Rinnovi</h2>
+    <p>Un rinnovo è denaro che esce a una data e torna con una cadenza: ogni mese, ogni 6 mesi, ogni anno o come vuoi. Tocca il cerchio per segnarlo <b>Pagato</b>. L'app te lo ricorda e basta: non paga, non disdice e non cambia nulla fuori dall'app.</p>
+
+    <h2>Apple Watch, widget e Siri</h2>
+    <p>Il Watch mostra cosa viene dopo e ti fa segnare le attività come fatte e i rinnovi come pagati, anche lontano dall'iPhone; si allinea quando ritrova l'iPhone. Per aggiungere un widget, tieni premuto sulla schermata Home, tocca Modifica, poi Aggiungi widget, e scegli R Calendar. Con Siri, di' "Aggiungi un'attività a R Calendar", poi detta l'attività.</p>
+
+    <h2>Un nuovo iPhone, o un iPad</h2>
+    <p>In questa versione iPhone e iPad hanno ciascuno la propria agenda, e il Watch segue l'iPhone. Per portare l'agenda su un nuovo iPhone, ripristina un backup del vecchio, oppure usa <b>Tutto il resto &gt; Impostazioni &gt; Esporta i miei dati</b> e poi <b>Importa i miei dati</b> sul nuovo.</p>
+
+    <!-- DA VERIFICARE prima di pubblicare: interfaccia in italiano provata su un iPhone vero (come per Riccardo Record). -->
+    <h2>Lingua</h2>
+    <p>Inglese o italiano, in <b>Tutto il resto &gt; Impostazioni &gt; Lingua</b>. Quello che scrivi resta come l'hai scritto.</p>
+
+    <h2>Contatti</h2>
+    <p>Domande, problemi o idee: <a href="mailto:riccardopace.media@gmail.com">riccardopace.media@gmail.com</a>. Di solito lo sviluppatore risponde in pochi giorni.</p>
+  </article>
+
+  <footer>
+    <a href="support.html" aria-current="page">Support / Assistenza</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms of Use / Termini d'uso</a>
+  </footer>
+</main>
+</body>
+</html>
