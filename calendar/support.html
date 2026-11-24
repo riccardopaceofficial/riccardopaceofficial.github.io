@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Riccardo Calendar - Support</title>
 <style>
@@ -16,6 +18,8 @@
   h1 { font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif; font-weight: 400; font-size: 44px; line-height: 1.08; letter-spacing: -0.01em; margin: 0 0 8px; }
   h2 { font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; margin: 36px 0 6px; }
   p { color: #3A3C43; margin: 0 0 12px; overflow-wrap: break-word; }
+  ol { color: #3A3C43; margin: 0 0 12px; padding-left: 24px; }
+  li { margin: 0 0 6px; overflow-wrap: break-word; }
   b { font-weight: 600; color: #1B1D22; }
   .lead { font-size: 21px; line-height: 1.45; color: #1B1D22; margin: 16px 0 8px; }
   a { color: #2C4ED4; text-underline-offset: 2px; }
@@ -49,10 +53,10 @@
     <p class="lead">A planner for iPhone, iPad and Apple Watch: tasks, main missions, events and renewals.</p>
 
     <h2>What you need</h2>
-    <p>An iPhone with iOS 26 or later, or an iPad with iPadOS 26 or later. For the watch app, an Apple Watch with watchOS 26 or later, paired with your iPhone. The app is free: there is nothing to buy and no account to create.</p>
+    <p>An iPhone with iOS 26 or later, or an iPad with iPadOS 26 or later. For the watch app, an Apple Watch with watchOS 26 or later, paired with your iPhone. The app is free: there is nothing to buy. An account is optional: you need it only to share one planner between your iPhone and iPad, to use it on a computer or to connect Claude.</p>
 
     <h2>Adding</h2>
-    <p>Tap <b>+</b>, write, press Return. A day in the text, like "tomorrow", "Friday" or "16 March", sets the day by itself; tap the x on the day label if you meant something else. Write a time, like 15:00, and the app offers to make it an event; write an amount and how often it repeats, and it offers a renewal. Hold <b>+</b> to say it instead of typing.</p>
+    <p>Tap <b>+</b>, write, press Return. A day in the text, like "tomorrow", "Friday" or "16 March", sets the day by itself; tap the x on the day label if you meant something else. Write a time, like 15:00, and it becomes an event at that time (tap the x on the event label to keep it a task); write an amount and how often it repeats, and it offers a renewal. Hold <b>+</b> to say it instead of typing: your words appear as you speak and become cards to check, then tap <b>Add</b>.</p>
 
     <h2>Main missions</h2>
     <p>Swipe right on a task to make it a main mission: it turns red and shows in <b>Main Missions ahead</b> with a countdown. When all of today's main missions are done, a gold line under the date closes the day.</p>
@@ -67,12 +71,38 @@
     <p>A renewal is money that goes out on a date and comes back on a schedule: every month, every 6 months, every year or any other. Tap the circle to mark it <b>Paid</b>. The app only reminds you: it never pays, cancels or changes anything outside the app.</p>
 
     <h2>Apple Watch, widgets and Siri</h2>
-    <p>The watch shows what comes next and lets you mark tasks done and renewals paid, even away from your iPhone; it catches up when it can reach your iPhone again. To add a widget, touch and hold the Home Screen, tap Edit, then Add Widget, and choose R Calendar. With Siri, say "Add a task to R Calendar", then say the task.</p>
+    <p>The watch shows what comes next and lets you mark tasks done and renewals paid, even away from your iPhone; it catches up when it can reach your iPhone again. To add a widget, touch and hold the Home Screen, tap Edit, then Add Widget, and choose R Calendar. With Siri, say "Add a task to R Calendar", then say the task. The <b>New task</b> control opens the add sheet from Control Center, the Lock Screen or the Action button.</p>
+    <p>In the last hours before an event with a time, a countdown shows on the Lock Screen and in the Dynamic Island. To turn it off: iOS Settings app, Apps &gt; R Calendar &gt; Live Activities.</p>
+
+    <h2 id="account">Account and sync</h2>
+    <p>The account is optional and uses Sign in with Apple: no name, no email, no password. In <b>Everything else &gt; Settings</b>, tap <b>Sign in with Apple</b> on your iPhone, then on your iPad with the same Apple Account: both show the same planner. Each device keeps the whole planner, so the app works without a connection and catches up when it is back. The watch follows your iPhone.</p>
 
     <h2>A new iPhone, or an iPad</h2>
-    <p>In this version your iPhone and your iPad each keep their own planner, and the watch follows the iPhone. To move your planner to a new iPhone, restore a backup of the old one, or use <b>Everything else &gt; Settings &gt; Export my data</b> and then <b>Import my data</b> on the new one.</p>
+    <p>Sign in with Apple on the new iPhone or on your iPad and your planner arrives. Without an account, restore a backup of the old iPhone, or use <b>Everything else &gt; Settings &gt; Export my data</b> and then <b>Import my data</b> on the new one.</p>
 
-    <!-- VERIFY before publishing: Italian interface checked on a real iPhone (as for Riccardo Record). -->
+    <h2 id="computer">On a computer</h2>
+    <ol>
+      <li>On the computer, open <b>calendar.riccardopace.workers.dev</b> in a browser.</li>
+      <li>On your iPhone: <b>Everything else &gt; Settings &gt; Connect a computer</b>. A code appears, such as ABCD-EFGH. It works once, for 10 minutes.</li>
+      <li>Type the code on the computer.</li>
+    </ol>
+    <p>On the computer you see Today, Week and Month. You can add (a day or a time in the text works as on the iPhone), check off, move a task to tomorrow, make it a main mission, edit, delete with Undo, mark renewals paid and check off quests. New renewals, trips and quests, settings, import and export stay on the iPhone. Events you add on the computer reach Apple Calendar when your iPhone syncs. To stop, tap <b>Sign out</b> on the computer, or disconnect it in <b>Connected devices</b>.</p>
+
+    <h2 id="claude">Connect Claude</h2>
+    <p>If you use Claude, you can let it read your planner and add to it.</p>
+    <ol>
+      <li>In Claude, open <b>Customize &gt; Connectors</b>, then <b>+ Add &gt; Add custom connector</b>.</li>
+      <li>Name: R Calendar. Server address: <b>https://calendar.riccardopace.workers.dev/mcp</b>. Tap Continue, keep what Claude suggests, then Add.</li>
+      <li>Claude opens an R Calendar page that asks for a code. On your iPhone: <b>Everything else &gt; Settings &gt; Connect Claude</b>. Type the code shown there.</li>
+    </ol>
+    <p>Then ask Claude, for example, "What do I have this week?" or "Add Buy milk for tomorrow". Claude can read your days, weeks, main missions, renewals and quests, add tasks and events, and check off tasks and quests. It cannot delete anything, change or pay renewals, or reach your account. What Claude reads goes to Anthropic, under Anthropic's terms. Claude can be wrong: check what it adds.</p>
+
+    <h2 id="devices">Connected devices</h2>
+    <p><b>Everything else &gt; Settings &gt; Connected devices</b> lists every iPhone, iPad, computer and Claude connected to your account, with when each was last used. Disconnect one there and it is signed out at once. Devices you stop using are signed out by themselves: a computer after 30 days, an iPhone or iPad after 180.</p>
+
+    <h2 id="delete-account">Delete your account</h2>
+    <p><b>Everything else &gt; Settings &gt; Delete account and data</b>. It deletes your account and everything the server keeps, at once: the copy of your planner, the connected devices, the Claude connection and the link with Sign in with Apple. The planner on your iPhone and iPad stays there; delete the app to remove it too. The server's restore copies are gone within 30 days. See the <a href="privacy.html">Privacy policy</a>.</p>
+
     <h2>Language</h2>
     <p>English or Italian, in <b>Everything else &gt; Settings &gt; Language</b>. What you write stays as you wrote it.</p>
 
@@ -86,10 +116,10 @@
     <p class="lead">Un'agenda per iPhone, iPad e Apple Watch: attività, missioni principali, eventi e rinnovi.</p>
 
     <h2>Cosa serve</h2>
-    <p>Un iPhone con iOS 26 o successivo, oppure un iPad con iPadOS 26 o successivo. Per l'app del Watch, un Apple Watch con watchOS 26 o successivo, abbinato al tuo iPhone. L'app è gratis: non c'è niente da comprare e nessun account da creare.</p>
+    <p>Un iPhone con iOS 26 o successivo, oppure un iPad con iPadOS 26 o successivo. Per l'app del Watch, un Apple Watch con watchOS 26 o successivo, abbinato al tuo iPhone. L'app è gratis: non c'è niente da comprare. L'account è facoltativo: serve solo per avere la stessa agenda su iPhone e iPad, per usarla sul computer o per collegare Claude.</p>
 
     <h2>Aggiungere</h2>
-    <p>Tocca <b>+</b>, scrivi, premi Invio. Un giorno nel testo, come "domani", "venerdì" o "16 marzo", imposta il giorno da solo; tocca la x sulla targhetta del giorno se intendevi altro. Scrivi un orario, come 15:00, e l'app propone un evento; scrivi un importo e ogni quanto si ripete, e propone un rinnovo. Tieni premuto <b>+</b> per dirlo a voce invece di scriverlo.</p>
+    <p>Tocca <b>+</b>, scrivi, premi Invio. Un giorno nel testo, come "domani", "venerdì" o "16 marzo", imposta il giorno da solo; tocca la x sulla targhetta del giorno se intendevi altro. Scrivi un orario, come 15:00, e diventa un evento a quell'ora (tocca la x sulla targhetta dell'evento per lasciarla un'attività); scrivi un importo e ogni quanto si ripete, e propone un rinnovo. Tieni premuto <b>+</b> per dirlo a voce invece di scriverlo: le parole compaiono mentre parli e diventano schede da controllare, poi tocca <b>Aggiungi</b>.</p>
 
     <h2>Missioni principali</h2>
     <p>Scorri verso destra su un'attività per farla diventare una missione principale: diventa rossa e compare in <b>Missioni principali in arrivo</b> con il conto alla rovescia. Quando tutte le missioni principali di oggi sono fatte, un tratto d'oro sotto la data chiude la giornata.</p>
@@ -104,10 +134,37 @@
     <p>Un rinnovo è denaro che esce a una data e torna con una cadenza: ogni mese, ogni 6 mesi, ogni anno o come vuoi. Tocca il cerchio per segnarlo <b>Pagato</b>. L'app te lo ricorda e basta: non paga, non disdice e non cambia nulla fuori dall'app.</p>
 
     <h2>Apple Watch, widget e Siri</h2>
-    <p>Il Watch mostra cosa viene dopo e ti fa segnare le attività come fatte e i rinnovi come pagati, anche lontano dall'iPhone; si allinea quando ritrova l'iPhone. Per aggiungere un widget, tieni premuto sulla schermata Home, tocca Modifica, poi Aggiungi widget, e scegli R Calendar. Con Siri, di' "Aggiungi un'attività a R Calendar", poi detta l'attività.</p>
+    <p>Il Watch mostra cosa viene dopo e ti fa segnare le attività come fatte e i rinnovi come pagati, anche lontano dall'iPhone; si allinea quando ritrova l'iPhone. Per aggiungere un widget, tieni premuto sulla schermata Home, tocca Modifica, poi Aggiungi widget, e scegli R Calendar. Con Siri, di' "Aggiungi un'attività a R Calendar", poi detta l'attività. Il controllo <b>Nuova attività</b> apre il pannello di aggiunta dal Centro di Controllo, dalla schermata di blocco o dal tasto Azione.</p>
+    <p>Nelle ultime ore prima di un evento con orario, il conto alla rovescia compare sulla schermata di blocco e nella Dynamic Island. Per spegnerlo: app Impostazioni di iOS, App &gt; R Calendar &gt; Attività in tempo reale.</p>
+
+    <h2 id="account-it">Account e sincronizzazione</h2>
+    <p>L'account è facoltativo e usa l'accesso con Apple: niente nome, niente email, niente password. In <b>Tutto il resto &gt; Impostazioni</b> tocca <b>Accedi con Apple</b> sull'iPhone, poi sull'iPad con lo stesso Account Apple: entrambi mostrano la stessa agenda. Ogni dispositivo tiene l'agenda intera, quindi l'app funziona anche senza connessione e si allinea quando la connessione torna. Il Watch segue l'iPhone.</p>
 
     <h2>Un nuovo iPhone, o un iPad</h2>
-    <p>In questa versione iPhone e iPad hanno ciascuno la propria agenda, e il Watch segue l'iPhone. Per portare l'agenda su un nuovo iPhone, ripristina un backup del vecchio, oppure usa <b>Tutto il resto &gt; Impostazioni &gt; Esporta i miei dati</b> e poi <b>Importa i miei dati</b> sul nuovo.</p>
+    <p>Accedi con Apple sul nuovo iPhone o sull'iPad e la tua agenda arriva. Senza account, ripristina un backup del vecchio iPhone, oppure usa <b>Tutto il resto &gt; Impostazioni &gt; Esporta i miei dati</b> e poi <b>Importa i miei dati</b> sul nuovo.</p>
+
+    <h2 id="computer-it">Sul computer</h2>
+    <ol>
+      <li>Sul computer apri <b>calendar.riccardopace.workers.dev</b> in un browser.</li>
+      <li>Sull'iPhone: <b>Tutto il resto &gt; Impostazioni &gt; Collega un computer</b>. Compare un codice, per esempio ABCD-EFGH. Vale una volta sola, per 10 minuti.</li>
+      <li>Scrivi il codice sul computer.</li>
+    </ol>
+    <p>Sul computer vedi Oggi, Settimana e Mese. Puoi aggiungere (un giorno o un orario nel testo funzionano come sull'iPhone), spuntare, spostare un'attività a domani, farla diventare una missione principale, modificare, eliminare con Annulla, segnare i rinnovi come pagati e spuntare le quest. Nuovi rinnovi, viaggi e quest, impostazioni, importazione ed esportazione restano sull'iPhone. Gli eventi che aggiungi dal computer arrivano nel Calendario di Apple quando l'iPhone si sincronizza. Per smettere, tocca <b>Esci</b> sul computer, oppure scollegalo in <b>Dispositivi collegati</b>.</p>
+
+    <h2 id="claude-it">Collegare Claude</h2>
+    <p>Se usi Claude, puoi lasciargli leggere la tua agenda e aggiungerci cose.</p>
+    <ol>
+      <li>In Claude apri <b>Customize &gt; Connectors</b>, poi <b>+ Add &gt; Add custom connector</b> (con Claude in italiano, le voci corrispondenti).</li>
+      <li>Nome: R Calendar. Indirizzo del server: <b>https://calendar.riccardopace.workers.dev/mcp</b>. Tocca Continue, lascia ciò che Claude propone, poi Add.</li>
+      <li>Claude apre una pagina di R Calendar che chiede un codice. Sull'iPhone: <b>Tutto il resto &gt; Impostazioni &gt; Collega Claude</b>. Scrivi il codice che compare lì.</li>
+    </ol>
+    <p>Poi chiedi a Claude, per esempio, "Cosa ho questa settimana?" o "Aggiungi Comprare il latte per domani". Claude può leggere giornate, settimane, missioni principali, rinnovi e quest, aggiungere attività ed eventi, e spuntare attività e quest. Non può eliminare nulla, modificare o pagare i rinnovi né entrare nel tuo account. Ciò che Claude legge va ad Anthropic, secondo le condizioni di Anthropic. Claude può sbagliare: controlla ciò che aggiunge.</p>
+
+    <h2 id="devices-it">Dispositivi collegati</h2>
+    <p><b>Tutto il resto &gt; Impostazioni &gt; Dispositivi collegati</b> elenca ogni iPhone, iPad, computer e Claude collegato al tuo account, con l'ultima volta in cui è stato usato. Scollegane uno da lì e perde subito l'accesso. I dispositivi che non usi più si scollegano da soli: un computer dopo 30 giorni, un iPhone o un iPad dopo 180.</p>
+
+    <h2 id="elimina-account">Eliminare l'account</h2>
+    <p><b>Tutto il resto &gt; Impostazioni &gt; Elimina account e dati</b>. Cancella subito l'account e tutto ciò che il server conserva: la copia della tua agenda, i dispositivi collegati, il collegamento con Claude e quello con l'accesso con Apple. L'agenda sul tuo iPhone e sul tuo iPad resta lì; per toglierla elimina l'app. Le copie di ripristino del server spariscono entro 30 giorni. Vedi l'<a href="privacy.html">informativa sulla privacy</a>.</p>
 
     <!-- DA VERIFICARE prima di pubblicare: interfaccia in italiano provata su un iPhone vero (come per Riccardo Record). -->
     <h2>Lingua</h2>

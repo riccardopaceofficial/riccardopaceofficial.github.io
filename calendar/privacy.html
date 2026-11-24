@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Riccardo Calendar - Privacy</title>
 <style>
@@ -16,6 +18,8 @@
   h1 { font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif; font-weight: 400; font-size: 44px; line-height: 1.08; letter-spacing: -0.01em; margin: 0 0 8px; }
   h2 { font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; margin: 36px 0 6px; }
   p { color: #3A3C43; margin: 0 0 12px; overflow-wrap: break-word; }
+  ul { color: #3A3C43; margin: 0 0 12px; padding-left: 22px; }
+  li { margin: 0 0 6px; overflow-wrap: break-word; }
   b { font-weight: 600; color: #1B1D22; }
   .lead { font-size: 21px; line-height: 1.45; color: #1B1D22; margin: 24px 0 8px; }
   .meta { font-size: 14px; color: #6B6D75; margin: 0; }
@@ -48,15 +52,37 @@
 
   <article id="en">
     <h1>Privacy</h1>
-    <p class="meta">Riccardo Calendar. Last updated 23 November 2026.</p>
+    <p class="meta">Riccardo Calendar. Last updated 24 November 2026.</p>
 
-    <p class="lead">Riccardo Calendar does not collect any data. Your planner stays on your devices: no account, no server, no analytics, no ads, no tracking.</p>
+    <p class="lead">Riccardo Calendar works without an account, and then your planner stays on your devices. If you choose to sign in with Apple, a copy is kept on the app's own server, so that your iPhone, your iPad, your computer and, if you connect it, Claude see the same planner. No ads, no tracking, no analytics.</p>
 
     <h2>Who is responsible</h2>
     <p>Riccardo Calendar is made by an individual developer in Italy, who is the data controller for this policy and can be reached at <a href="mailto:riccardopace.media@gmail.com">riccardopace.media@gmail.com</a>.</p>
 
-    <h2>What stays on your devices</h2>
-    <p>Your tasks, events, trips, renewals, quests and settings are saved in one file on your iPhone or iPad. The app's widgets read that same file, and your iPhone sends your Apple Watch a short copy of it: today, the next three weeks, main missions, renewals and quests. Nothing is sent to the developer or to any server run by the developer. If iCloud Backup or a backup to your computer is on, the file is included in your device backup (iCloud Backup is covered by Apple's privacy policy).</p>
+    <h2>On your devices</h2>
+    <p>Your tasks, events, trips, renewals, quests and settings are saved in one file on your iPhone or iPad. The app's widgets read that same file, and your iPhone sends your Apple Watch a short copy of it: today, the next three weeks, main missions, renewals and quests. Without an account, nothing is sent to the developer or to any server run by the developer. If iCloud Backup or a backup to your computer is on, the file is included in your device backup (iCloud Backup is covered by Apple's privacy policy).</p>
+
+    <h2>Account and sync (optional)</h2>
+    <p>The account exists only if you sign in with Apple. The app asks Apple for no name and no email: the server receives only the code with which Apple identifies you to this developer, which does not reveal who you are, and a token from Apple, kept encrypted, used only to end the link with your Apple Account when you delete your account. The server then keeps:</p>
+    <ul>
+      <li>a copy of your planner: tasks, events, renewals with their amounts, payments, trips, quests, quest check-offs and closed days;</li>
+      <li>the links between your items and the events in Apple Calendar (identifiers only), so that two devices never write the same event twice;</li>
+      <li>your time zone, so that "today" is right on your computer and for Claude;</li>
+      <li>your connected devices: their kind, a name such as "iPhone" or "Claude", and when they were connected and last used;</li>
+      <li>a security log of sign-ins, new devices, Claude connections and wrong codes, with their type and time, never what your planner says.</li>
+    </ul>
+    <p>This keeps your devices in sync, as you asked (legal basis: contract, Art. 6(1)(b) GDPR). The security log and the limits on codes protect your account (legitimate interest, Art. 6(1)(f) GDPR).</p>
+
+    <h2>Where the server is</h2>
+    <p>The server and its database run on Cloudflare (Cloudflare, Inc.), which processes the data for the developer under its Data Processing Addendum. Data travels only over HTTPS and is encrypted where it is stored. It is not end-to-end encrypted, because the server has to read it to show it on your computer and to Claude; the developer uses it only to provide these services to you and never sells or shares it.</p>
+    <p>Every request shows the IP address it comes from. The server uses it only to limit attempts to guess a code, for 10 minutes, and does not keep it in your account. Cloudflare may also use it to protect its network.</p>
+
+    <h2>On a computer</h2>
+    <p>You open the web app in a browser and type a one-time code that the app shows on your iPhone (<b>Settings &gt; Connect a computer</b>). The code works once, for 10 minutes. The web app then uses a single cookie, only to keep you signed in: no cookies for ads or statistics. The language you choose is remembered in that browser. The computer is signed out after 30 days without use, when you sign out, or when you disconnect it from the app.</p>
+
+    <h2>Claude (optional)</h2>
+    <p>Only if you connect it. You add R Calendar as a connector in your own Claude account and type a one-time code that the app shows (<b>Settings &gt; Connect Claude</b>). Claude can then read your days, weeks, main missions, renewals and quests, add tasks and events, and check off tasks and quests. It cannot delete anything, change or pay renewals, or reach your account, and it can make at most 60 changes an hour.</p>
+    <p>What Claude reads goes into your conversations with Claude, which Anthropic handles on its own, under its terms and privacy policy. You can disconnect Claude at any time in the app, under <b>Connected devices</b>.</p>
 
     <h2>Apple Calendar</h2>
     <p>With your permission, the app shows the events of the calendars you choose, and writes the events, trips and renewals you create into the calendar you pick, so they also appear in Apple Calendar. If that calendar syncs with iCloud, Google or another account, that service receives the changes under its own terms. The app does not connect to Google itself: a Google calendar reaches it only through the Google account you added in the iOS Settings app. If you say no, the app keeps working and your events stay in the app.</p>
@@ -66,10 +92,10 @@
     <p>On Apple Watch the microphone button uses Apple's dictation, and if you add a task with Siri, Siri handles your words. Both work under Apple's privacy policy, and the app receives only the text of the task.</p>
 
     <h2>Reminders</h2>
-    <p>Reminders for events are alerts saved with the event in Apple Calendar. Reminders for renewals are notifications that the app schedules on your device. You can turn off any permission at any time in the iOS Settings app.</p>
+    <p>Reminders for events are alerts saved with the event in Apple Calendar. Reminders for renewals are notifications that the app schedules on your device. In the hours before an event with a time, your iPhone can show a countdown on the Lock Screen. You can turn off any permission at any time in the iOS Settings app.</p>
 
     <h2>When something leaves your device</h2>
-    <p>Only when you choose it. <b>Export my data</b> sends a copy of your planner where you pick, for example to Files, AirDrop or Mail. <b>Open in Maps</b> passes the place of an event to Apple Maps. From there, the privacy terms of that app or service apply.</p>
+    <p>Only when you choose it: sync, the web app and Claude, as described above. <b>Export my data</b> sends a copy of your planner where you pick, for example to Files, AirDrop or Mail. <b>Open in Maps</b> passes the place of an event to Apple Maps. From there, the privacy terms of that app or service apply.</p>
 
     <h2>Crash reports</h2>
     <p>If you chose in iOS to share analytics with app developers, Apple may give the developer crash reports that do not identify you. Legal basis: the consent you gave in iOS (Art. 6(1)(a) GDPR).</p>
@@ -78,19 +104,21 @@
     <p>Your email address and your message are used only to reply to you. They are kept for up to 24 months, then deleted. They are stored by Google, which provides the email service (Gmail). Legal basis: legitimate interest in answering you (Art. 6(1)(f) GDPR).</p>
 
     <h2>Who receives data</h2>
-    <p>The developer does not sell or share any data. Apple is responsible on its own for the App Store, iCloud Backup, Siri, dictation and crash reports. Apple and Google may process data outside the EU under the European Commission's Standard Contractual Clauses or the EU-US Data Privacy Framework.</p>
+    <p>The developer does not sell or share any data. Cloudflare runs the server for the developer. Apple is responsible on its own for the App Store, Sign in with Apple, iCloud Backup, Siri, dictation and crash reports, and Anthropic for Claude, if you connect it. Cloudflare, Apple and Google may process data outside the EU under the European Commission's Standard Contractual Clauses or the EU-US Data Privacy Framework.</p>
 
     <h2>Keeping and deleting</h2>
-    <p>Your planner stays on your device until you delete items in the app or delete the app. Deleting the app removes everything it saved on that device, while the events it wrote to Apple Calendar stay there until you delete them in Apple Calendar. You can export everything at any time: <b>Everything else &gt; Settings &gt; Export my data</b>.</p>
+    <p>On your devices, your planner stays until you delete items in the app or delete the app. Deleting the app removes everything it saved on that device, while the events it wrote to Apple Calendar stay there until you delete them in Apple Calendar. You can export everything at any time: <b>Everything else &gt; Settings &gt; Export my data</b>.</p>
+    <p>On the server, your copy stays while you have the account. When you delete an item, its words are removed from the server at once, and an empty marker remains so that your other devices remove it too. <b>Delete account and data</b> (<b>Everything else &gt; Settings</b>) deletes your account and everything the server keeps about you at once, signs out every device, disconnects Claude and ends the link with Sign in with Apple; the planner on your iPhone and iPad stays there. The database's restore copies keep deleted data for up to 30 days, then it is gone.</p>
+    <p>One-time codes expire after 10 minutes. An iPhone or iPad not used for 180 days is signed out, a computer after 30 days. If you stop using Sign in with Apple for this app in your Apple Account settings, every device is signed out; if you delete your Apple Account, your R Calendar account is deleted too.</p>
 
     <h2>Your rights</h2>
-    <p>The developer holds no data about you, except the emails you send. You can ask for access, correction, deletion, restriction, portability and objection, and you can withdraw consent at any time. Write to the address below and you will get an answer within one month. You can also complain to the Garante per la protezione dei dati personali (Piazza Venezia 11, 00187 Roma, <a href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>) or to the data protection authority of your EU country.</p>
+    <p>The developer holds only what your account keeps, described above, and the emails you send. You can see, correct and export your planner in the app, and delete the server's copy with <b>Delete account and data</b>. You can also ask for access, correction, deletion, restriction, portability and objection, and you can withdraw consent at any time. Write to the address below and you will get an answer within one month. You can also complain to the Garante per la protezione dei dati personali (Piazza Venezia 11, 00187 Roma, <a href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>) or to the data protection authority of your EU country.</p>
 
     <h2>Children</h2>
-    <p>The app is not directed to children, and it collects no data from anyone.</p>
+    <p>The app is not directed to children.</p>
 
     <h2>Security</h2>
-    <p>Your planner is protected by your device passcode and by the encryption built into iOS. The app contains no code from advertising or analytics companies.</p>
+    <p>On your devices, your planner is protected by your passcode and by the encryption built into iOS, and the sign-in is kept in the iOS Keychain of that device only. The server accepts only HTTPS, keeps sign-ins and codes only as fingerprints (hashes), lets each person read and change only their own data, and blocks a code after 5 wrong tries. The app contains no code from advertising or analytics companies.</p>
 
     <h2>Contact</h2>
     <p>Questions about privacy: <a href="mailto:riccardopace.media@gmail.com">riccardopace.media@gmail.com</a></p>
@@ -101,15 +129,37 @@
   <article id="it" lang="it">
     <a class="back" href="#en" lang="en" hreflang="en">English</a>
     <h1>Privacy</h1>
-    <p class="meta">Riccardo Calendar. Ultimo aggiornamento: 23 novembre 2026.</p>
+    <p class="meta">Riccardo Calendar. Ultimo aggiornamento: 24 novembre 2026.</p>
 
-    <p class="lead">Riccardo Calendar non raccoglie alcun dato. La tua agenda resta sui tuoi dispositivi: nessun account, nessun server, nessuna analisi, nessuna pubblicità, nessun tracciamento.</p>
+    <p class="lead">Riccardo Calendar funziona senza account, e allora la tua agenda resta sui tuoi dispositivi. Se scegli di accedere con Apple, una copia viene conservata sul server dell'app, così iPhone, iPad, computer e, se lo colleghi, Claude vedono la stessa agenda. Nessuna pubblicità, nessun tracciamento, nessuna analisi.</p>
 
     <h2>Chi è responsabile</h2>
     <p>Riccardo Calendar è realizzata da uno sviluppatore privato in Italia, titolare del trattamento per questa informativa, che puoi contattare a <a href="mailto:riccardopace.media@gmail.com">riccardopace.media@gmail.com</a>.</p>
 
-    <h2>Cosa resta sui tuoi dispositivi</h2>
-    <p>Attività, eventi, viaggi, rinnovi, quest e impostazioni sono salvati in un unico file sul tuo iPhone o iPad. I widget dell'app leggono lo stesso file, e l'iPhone ne manda all'Apple Watch una copia ridotta: oggi, le prossime tre settimane, missioni principali, rinnovi e quest. Nulla viene inviato allo sviluppatore né a server gestiti dallo sviluppatore. Se è attivo il backup su iCloud o sul computer, il file entra nel backup del dispositivo (per il backup su iCloud vale l'informativa di Apple).</p>
+    <h2>Sui tuoi dispositivi</h2>
+    <p>Attività, eventi, viaggi, rinnovi, quest e impostazioni sono salvati in un unico file sul tuo iPhone o iPad. I widget dell'app leggono lo stesso file, e l'iPhone ne manda all'Apple Watch una copia ridotta: oggi, le prossime tre settimane, missioni principali, rinnovi e quest. Senza account nulla viene inviato allo sviluppatore né a server gestiti dallo sviluppatore. Se è attivo il backup su iCloud o sul computer, il file entra nel backup del dispositivo (per il backup su iCloud vale l'informativa di Apple).</p>
+
+    <h2>Account e sincronizzazione (facoltativi)</h2>
+    <p>L'account esiste solo se accedi con Apple. L'app non chiede ad Apple né il nome né l'email: il server riceve solo il codice con cui Apple ti identifica presso questo sviluppatore, che non rivela chi sei, e un token di Apple, conservato cifrato, che serve solo a chiudere il collegamento con il tuo Account Apple quando elimini l'account. Il server conserva poi:</p>
+    <ul>
+      <li>una copia della tua agenda: attività, eventi, rinnovi con i loro importi, pagamenti, viaggi, quest, quest spuntate e giornate chiuse;</li>
+      <li>i collegamenti tra le tue voci e gli eventi del Calendario di Apple (solo identificativi), così due dispositivi non scrivono mai due volte lo stesso evento;</li>
+      <li>il tuo fuso orario, perché "oggi" sia giusto sul computer e per Claude;</li>
+      <li>i dispositivi collegati: il tipo, un nome come "iPhone" o "Claude", quando sono stati collegati e quando sono stati usati l'ultima volta;</li>
+      <li>un registro di sicurezza con accessi, nuovi dispositivi, collegamenti di Claude e codici sbagliati, con tipo e ora, mai ciò che c'è nella tua agenda.</li>
+    </ul>
+    <p>Serve a tenere allineati i tuoi dispositivi, come hai chiesto (base giuridica: contratto, art. 6(1)(b) GDPR). Il registro di sicurezza e i limiti sui codici proteggono il tuo account (legittimo interesse, art. 6(1)(f) GDPR).</p>
+
+    <h2>Dove sta il server</h2>
+    <p>Il server e il suo database funzionano su Cloudflare (Cloudflare, Inc.), che tratta i dati per conto dello sviluppatore secondo il proprio accordo sul trattamento dei dati (Data Processing Addendum). I dati viaggiano solo in HTTPS e sono cifrati dove vengono conservati. Non sono cifrati end-to-end, perché il server deve leggerli per mostrarli sul computer e a Claude; lo sviluppatore li usa solo per offrirti questi servizi e non li vende né li condivide.</p>
+    <p>Ogni richiesta arriva con l'indirizzo IP da cui parte. Il server lo usa solo per limitare i tentativi di indovinare un codice, per 10 minuti, e non lo conserva nel tuo account. Cloudflare può usarlo anche per proteggere la propria rete.</p>
+
+    <h2>Sul computer</h2>
+    <p>Apri l'app web in un browser e scrivi un codice monouso che l'app mostra sull'iPhone (<b>Impostazioni &gt; Collega un computer</b>). Il codice vale una volta sola, per 10 minuti. Poi l'app web usa un solo cookie, solo per tenerti collegato: nessun cookie di pubblicità o di statistica. La lingua che scegli viene ricordata in quel browser. Il computer viene scollegato dopo 30 giorni senza uso, quando esci o quando lo scolleghi dall'app.</p>
+
+    <h2>Claude (facoltativo)</h2>
+    <p>Solo se lo colleghi tu. Aggiungi R Calendar come connettore nel tuo account Claude e scrivi un codice monouso che l'app ti mostra (<b>Impostazioni &gt; Collega Claude</b>). Claude può allora leggere giornate, settimane, missioni principali, rinnovi e quest, aggiungere attività ed eventi, e spuntare attività e quest. Non può eliminare nulla, modificare o pagare i rinnovi né entrare nel tuo account, e può fare al massimo 60 modifiche all'ora.</p>
+    <p>Ciò che Claude legge entra nelle tue conversazioni con Claude, che Anthropic gestisce in autonomia, secondo le proprie condizioni e la propria informativa. Puoi scollegare Claude quando vuoi nell'app, in <b>Dispositivi collegati</b>.</p>
 
     <h2>Calendario di Apple</h2>
     <p>Con il tuo permesso l'app mostra gli eventi dei calendari che scegli e scrive gli eventi, i viaggi e i rinnovi che crei nel calendario che indichi, così compaiono anche in Calendario. Se quel calendario si sincronizza con iCloud, Google o un altro account, quel servizio riceve le modifiche secondo le proprie condizioni. L'app non si collega direttamente a Google: un calendario Google arriva solo dall'account Google aggiunto nelle Impostazioni di iOS. Se non dai il permesso, l'app funziona lo stesso e gli eventi restano nell'app.</p>
@@ -119,10 +169,10 @@
     <p>Sull'Apple Watch il pulsante del microfono usa la dettatura di Apple, e se aggiungi un'attività con Siri, le tue parole le gestisce Siri. In entrambi i casi vale l'informativa di Apple, e l'app riceve solo il testo dell'attività.</p>
 
     <h2>Promemoria</h2>
-    <p>I promemoria degli eventi sono avvisi salvati con l'evento nel Calendario di Apple. I promemoria dei rinnovi sono notifiche che l'app programma sul dispositivo. Puoi togliere ogni permesso quando vuoi nelle Impostazioni di iOS.</p>
+    <p>I promemoria degli eventi sono avvisi salvati con l'evento nel Calendario di Apple. I promemoria dei rinnovi sono notifiche che l'app programma sul dispositivo. Nelle ore prima di un evento con orario, l'iPhone può mostrare il conto alla rovescia sulla schermata di blocco. Puoi togliere ogni permesso quando vuoi nelle Impostazioni di iOS.</p>
 
     <h2>Quando qualcosa esce dal dispositivo</h2>
-    <p>Solo quando lo scegli tu. <b>Esporta i miei dati</b> manda una copia dell'agenda dove decidi, per esempio in File, con AirDrop o con Mail. <b>Apri in Mappe</b> passa il luogo di un evento a Mappe di Apple. Da lì valgono le regole sulla privacy di quell'app o di quel servizio.</p>
+    <p>Solo quando lo scegli tu: la sincronizzazione, l'app web e Claude, come descritto sopra. <b>Esporta i miei dati</b> manda una copia dell'agenda dove decidi, per esempio in File, con AirDrop o con Mail. <b>Apri in Mappe</b> passa il luogo di un evento a Mappe di Apple. Da lì valgono le regole sulla privacy di quell'app o di quel servizio.</p>
 
     <h2>Rapporti sugli arresti anomali</h2>
     <p>Se in iOS hai scelto di condividere le analisi con gli sviluppatori, Apple può fornire allo sviluppatore rapporti sugli arresti anomali che non ti identificano. Base giuridica: il consenso che hai dato in iOS (art. 6(1)(a) GDPR).</p>
@@ -131,19 +181,21 @@
     <p>Il tuo indirizzo email e il tuo messaggio servono solo per risponderti. Si conservano al massimo 24 mesi, poi si cancellano. Li conserva Google, che fornisce il servizio di posta (Gmail). Base giuridica: legittimo interesse a risponderti (art. 6(1)(f) GDPR).</p>
 
     <h2>Chi riceve dati</h2>
-    <p>Lo sviluppatore non vende e non condivide alcun dato. Apple è titolare autonomo per App Store, backup su iCloud, Siri, dettatura e rapporti sugli arresti anomali. Apple e Google possono trattare dati fuori dall'UE con le Clausole contrattuali tipo della Commissione europea o con l'EU-US Data Privacy Framework.</p>
+    <p>Lo sviluppatore non vende e non condivide alcun dato. Cloudflare gestisce il server per conto dello sviluppatore. Apple è titolare autonomo per App Store, accesso con Apple, backup su iCloud, Siri, dettatura e rapporti sugli arresti anomali, e Anthropic per Claude, se lo colleghi. Cloudflare, Apple e Google possono trattare dati fuori dall'UE con le Clausole contrattuali tipo della Commissione europea o con l'EU-US Data Privacy Framework.</p>
 
     <h2>Conservazione e cancellazione</h2>
-    <p>L'agenda resta sul dispositivo finché non elimini le voci nell'app o non elimini l'app. Eliminare l'app cancella tutto ciò che ha salvato su quel dispositivo, mentre gli eventi che ha scritto nel Calendario di Apple restano lì finché non li elimini in Calendario. Puoi esportare tutto quando vuoi: <b>Tutto il resto &gt; Impostazioni &gt; Esporta i miei dati</b>.</p>
+    <p>Sui dispositivi, l'agenda resta finché non elimini le voci nell'app o non elimini l'app. Eliminare l'app cancella tutto ciò che ha salvato su quel dispositivo, mentre gli eventi che ha scritto nel Calendario di Apple restano lì finché non li elimini in Calendario. Puoi esportare tutto quando vuoi: <b>Tutto il resto &gt; Impostazioni &gt; Esporta i miei dati</b>.</p>
+    <p>Sul server, la tua copia resta finché hai l'account. Quando elimini una voce, le sue parole spariscono subito dal server e resta un segnaposto vuoto, così anche gli altri dispositivi la tolgono. <b>Elimina account e dati</b> (<b>Tutto il resto &gt; Impostazioni</b>) cancella subito l'account e tutto ciò che il server conserva su di te, scollega ogni dispositivo e Claude e chiude il collegamento con l'accesso con Apple; l'agenda sul tuo iPhone e sul tuo iPad resta lì. Le copie di ripristino del database conservano i dati cancellati al massimo 30 giorni, poi spariscono.</p>
+    <p>I codici monouso scadono dopo 10 minuti. Un iPhone o un iPad non usato per 180 giorni viene scollegato, un computer dopo 30 giorni. Se smetti di usare l'accesso con Apple per questa app nelle impostazioni del tuo Account Apple, tutti i dispositivi vengono scollegati; se elimini il tuo Account Apple, viene eliminato anche il tuo account di R Calendar.</p>
 
     <h2>I tuoi diritti</h2>
-    <p>Lo sviluppatore non ha dati su di te, a parte le email che gli mandi. Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opposizione, e puoi revocare il consenso in qualsiasi momento. Scrivi all'indirizzo qui sotto e riceverai risposta entro un mese. Puoi anche proporre reclamo al Garante per la protezione dei dati personali (Piazza Venezia 11, 00187 Roma, <a href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>) o all'autorità di controllo del tuo Paese UE.</p>
+    <p>Lo sviluppatore ha solo ciò che conserva il tuo account, descritto sopra, e le email che gli mandi. Puoi vedere, correggere ed esportare la tua agenda nell'app, e cancellare la copia sul server con <b>Elimina account e dati</b>. Puoi anche chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opposizione, e puoi revocare il consenso in qualsiasi momento. Scrivi all'indirizzo qui sotto e riceverai risposta entro un mese. Puoi anche proporre reclamo al Garante per la protezione dei dati personali (Piazza Venezia 11, 00187 Roma, <a href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>) o all'autorità di controllo del tuo Paese UE.</p>
 
     <h2>Minori</h2>
-    <p>L'app non è pensata per i bambini e non raccoglie dati di nessuno.</p>
+    <p>L'app non è pensata per i bambini.</p>
 
     <h2>Sicurezza</h2>
-    <p>L'agenda è protetta dal codice del dispositivo e dalla cifratura di iOS. L'app non contiene codice di aziende di pubblicità o di analisi.</p>
+    <p>Sui dispositivi la tua agenda è protetta dal codice del dispositivo e dalla cifratura di iOS, e l'accesso resta nel Portachiavi di iOS di quel solo dispositivo. Il server accetta solo HTTPS, conserva accessi e codici solo come impronte (hash), lascia a ogni persona leggere e modificare solo i propri dati e blocca un codice dopo 5 tentativi sbagliati. L'app non contiene codice di aziende di pubblicità o di analisi.</p>
 
     <h2>Contatti</h2>
     <p>Domande sulla privacy: <a href="mailto:riccardopace.media@gmail.com">riccardopace.media@gmail.com</a></p>
